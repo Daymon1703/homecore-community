@@ -1,5 +1,6 @@
 import io, json, sqlite3, tempfile, unittest, zipfile
 from pathlib import Path
+from contextlib import closing
 from core import Store, DataError, safe_summary
 from agents import local_advice
 import test_http
@@ -35,7 +36,7 @@ class Knowledge(unittest.TestCase):
    self.assertEqual(copy.read_note('private-name.md'),'private-content')
    self.assertEqual(copy.subscriptions()['monthly_rub'],450)
    self.assertEqual(copy.file('test.txt').read_bytes(),b'abc')
-   with sqlite3.connect(copy.db) as c:self.assertEqual(c.execute('pragma quick_check').fetchone()[0],'ok')
+   with closing(sqlite3.connect(copy.db)) as c:self.assertEqual(c.execute('pragma quick_check').fetchone()[0],'ok')
   self.assertNotIn('private-',json.dumps(safe_summary(self.store,{}))+local_advice('infra',safe_summary(self.store,{})))
 class KnowledgeHTTP(test_http.HTTPTests):
  def test_knowledge_api(self):

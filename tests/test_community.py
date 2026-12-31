@@ -16,14 +16,14 @@ class CommunityTests(unittest.TestCase):
   self.assertFalse(hasattr(agents,'ask_ai'))
  def test_separate_defaults(self):
   self.assertEqual(inspect.signature(server.create_server).parameters['port'].default,8790)
-  self.assertIn("parent/'data-community'",(ROOT/'server.py').read_text())
-  compose=(ROOT/'compose.media.yml').read_text()
+  self.assertIn("parent/'data-community'",(ROOT/'server.py').read_text(encoding="utf-8"))
+  compose=(ROOT/'compose.media.yml').read_text(encoding="utf-8")
   self.assertIn('name: homecore-community-media',compose)
   self.assertIn('127.0.0.1:8097:8096',compose)
-  self.assertIn('8097',(ROOT/'host.py').read_text())
+  self.assertIn('8097',(ROOT/'host.py').read_text(encoding="utf-8"))
  def test_no_paid_ui(self):
-  html=(ROOT/'web/index.html').read_text()
-  js=(ROOT/'web/app.js').read_text()
+  html=(ROOT/'web/index.html').read_text(encoding="utf-8")
+  js=(ROOT/'web/app.js').read_text(encoding="utf-8")
   for token in ('apiKey','aiRun','ApiMira','gpt-6.3','ai_remaining'):
    self.assertNotIn(token.lower(),(html+js).lower())
   self.assertIn('localRun',html)
