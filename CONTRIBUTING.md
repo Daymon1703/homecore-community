@@ -1,0 +1,2 @@
+# Contributing
+Use a feature branch, describe the real problem and reproduction steps, and write a test for behavioral changes. Run the Python and JavaScript checks from the README. Use synthetic data, not real personal files or employer information. Never commit keys, local databases, screenshots containing private information, or backups. Discuss major feature changes before implementation. Keep the project dependency-light, local-first and honest about unsupported behavior. English and Russian reports are welcome.

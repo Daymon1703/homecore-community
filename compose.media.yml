@@ -1,0 +1,12 @@
+name: homecore-community-media
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    ports:
+      - "127.0.0.1:8097:8096"
+    volumes:
+      - "./media-community/config:/config"
+      - "./media-community/cache:/cache"
+      - "./media-community/films:/movies:ro"
+      - "./media-community/series:/series:ro"
+    restart: "no"

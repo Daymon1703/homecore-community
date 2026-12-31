@@ -1,0 +1,3 @@
+# Release candidate verification
+Local Linux checks, before publication: 30 Python unit/integration tests passed, including denial of paid/provider requests, local-only UI, separate ports, filename/path validation, snapshot integrity, Markdown and role checks. JavaScript syntax check and UI logic smoke passed. Actual server.py entry point launched in temporary folders; synthetic file, note and subscription survived an independent ZIP restore while the original instance remained available. Paid mode returned HTTP 400. 
+Optional Playwright browser smoke could not run because the cloud runtime lacks an installed Chromium binary. GitHub CI, Windows UI and optional Docker/Jellyfin launch remain unverified. No private data was used.
