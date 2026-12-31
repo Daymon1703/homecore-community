@@ -33,6 +33,8 @@ Open **http://127.0.0.1:8790/**. Stop with Ctrl+C in the application console. Th
 
 Create a snapshot from Files & snapshots; download it to another physical disk. The ZIP contains SQLite, managed files and root Markdown notes but excludes media, Docker volumes, nested notes and Obsidian settings. Do not treat a same-disk snapshot as protection from device loss.
 
+Before recovery, run `python backup_verify.py snapshot.zip` (optional `--sha256 <recorded-digest>` or `--json`). See [backup verification and recovery](docs/RECOVERY.md). This checks structure, ZIP integrity and the SQLite copy without modifying live data.
+
 To test recovery, extract **your own trusted** ZIP into a new empty directory (not the live data folder). Start a second instance on a different port with `--data <restored-folder> --port 8791 --no-browser`. Open a known file, note and subscription. Never overwrite live data from an unverified archive.
 
 ## Optional media service
@@ -60,4 +62,4 @@ Local loopback only; do not bind publicly or proxy to the internet. This is a si
 
 ## Development
 
-Initial Community release candidate derived from the author's working personal project. Contributions are welcome once the repository is published. See [Contributing](CONTRIBUTING.md). Current roadmap: improve backup verification, add portable service probes, localize the interface, and add durable metric history. These are plans, not shipped features.
+Initial Community release candidate derived from the author's working personal project. Contributions are welcome once the repository is published. See [Contributing](CONTRIBUTING.md). Current roadmap: add portable service probes, localize the interface, and add durable metric history. These are plans, not shipped features.
